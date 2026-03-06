@@ -57,6 +57,42 @@ def generate_products(categories, products_per_category=100):
 
 
 
+def generate_customers(n_customers = 5000):
+    customers = pd.DataFrame({
+        "customers_id": range(1,n_customers + 1),
+        "signup-day": np.random.randint(0,365,n_customers)
+    })
+    return customers
+
+def simulate_orders(products, customers, n_visits=50000):
+    orders = []
+    order_id = 1
+
+    for _ in range(n_visits):
+        customer = customers.sample(1).iloc[0]
+        product = products.sample(1).iloc[0]
+
+        if np.random.rand() < product["conversion_rate"]:
+            returned = np.random.rand() < product["return_rate"]
+
+            orders.append({
+                "order_id": order_id,
+                "product_id": product["product_id"],
+                "customer_id": customer["customers_id"],
+                "returned": int(returned)
+            })
+
+            order_id += 1
+
+    return pd.DataFrame(orders)
+
+
+
+    
+
+
+
+
 
 
 
