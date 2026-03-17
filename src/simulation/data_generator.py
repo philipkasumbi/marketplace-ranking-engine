@@ -43,13 +43,21 @@ def generate_products(categories, products_per_category=100):
                 0.9
             )
 
+            price = np.clip(
+                np.random.normal(50, 20),  # average price ~50
+                5,   # minimum price
+                500  # maximum price
+            )
+
             products.append({
                 "product_id": product_id,
                 "category_id": row["category_id"],
                 "conversion_rate": conversion,
                 "return_rate": return_rate,
-                "margin": margin
+                "margin": margin,
+                "price": price
             })
+
 
             product_id += 1
 
@@ -86,6 +94,24 @@ def simulate_orders(products, customers, n_visits=50000):
 
     return pd.DataFrame(orders)
 
+
+def simulate_repeat_behavior(orders, products, repeat_window=30):
+    repeat_flags = []   #This will store order_id + repeat behaviour
+
+    for customer_id in orders["customer_id"].unique():
+        customer_orders = orders[orders["customer_id"] == customer_id]
+
+        has_repeat = len(customer_orders) > 1
+
+        for _, row in customer_orders.iterrows():
+            repeat_flags.append({
+                "order_id": row["order_id"],
+                "repeat_within_30d": int(has_repeat)
+            })
+
+    repeat_df = pd.DataFrame(repeat_flags)
+
+    return orders.merge(repeat_df, on="order_id")
 
 
     
