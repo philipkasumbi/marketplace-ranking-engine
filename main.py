@@ -32,6 +32,14 @@ if __name__ == "__main__":
     
     # print(customers.columns)
 
+
+    print("=== WITHOUT CONFIDENCE ===")
+    print(metrics.sort_values("ranking_score", ascending=False).head(5))
+
+    print("\n=== WITH CONFIDENCE ===")
+    print(metrics.sort_values("final_score", ascending=False).head(5))
+
+
     print(metrics.head())
 
     print(metrics.sort_values("ranking_score", ascending=False).head(10))

@@ -43,4 +43,10 @@ def compute_product_metrics(orders, products):
         0.20 * metrics["retention_score"]
     )
 
+    metrics["confidence_score"] = metrics["orders"] / (metrics["orders"] + 50)
+
+    metrics["final_score"] = metrics["ranking_score"] * metrics["confidence_score"]
+
+
+
     return metrics
